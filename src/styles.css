@@ -1,0 +1,125 @@
+:root {
+  --ink: #05070a;
+  --rose: #ff2d55;
+  --petal: #ff6b8a;
+  --mist: #f2e8ec;
+  --mute: #8a7a80;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-ui: "Syne", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--mist);
+  font-family: var(--font-ui);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.2rem, 3vw, 2.4rem);
+  background:
+    linear-gradient(180deg, rgba(5, 7, 10, 0.55) 0%, transparent 28%),
+    linear-gradient(0deg, rgba(5, 7, 10, 0.72) 0%, transparent 32%);
+}
+
+.hud h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.8rem, 9vw, 5.5rem);
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+}
+
+.hud h1 em {
+  font-style: italic;
+  color: var(--petal);
+}
+
+.eyebrow {
+  margin: 0 0 0.55rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mute);
+  font-weight: 600;
+}
+
+.lede {
+  margin: 0.7rem 0 0;
+  max-width: 22rem;
+  color: #c9b8bf;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--mute);
+  letter-spacing: 0.04em;
+}
+
+.actions {
+  pointer-events: auto;
+  display: flex;
+  gap: 0.55rem;
+}
+
+.btn {
+  border: 1px solid rgba(255, 107, 138, 0.35);
+  background: rgba(255, 45, 85, 0.12);
+  color: var(--mist);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn:hover {
+  background: rgba(255, 45, 85, 0.28);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.canvas-wrap {
+  position: absolute;
+  inset: 0;
+}
